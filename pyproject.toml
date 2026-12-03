@@ -3,7 +3,7 @@ name = "portainer-ctl"
 version = "0.0.0"
 description = "A poor man's kubectl for docker swarm"
 authors = [{ name = "Hossein Naderi" }]
-requires-python = ">=3.8"
+requires-python = ">=3.12"
 readme = "README.md"
 license = "Apache-2.0"
 keywords = [
