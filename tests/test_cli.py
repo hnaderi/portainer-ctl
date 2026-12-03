@@ -12,10 +12,10 @@ from portainer_ctl.cli import (
     parse_mount,
 )
 
-
 # ---------------------------------------------------------------------------
 # parse_mount
 # ---------------------------------------------------------------------------
+
 
 def test_parse_mount_valid():
     assert parse_mount("/tmp/conf.txt:my-conf") == ("/tmp/conf.txt", "my-conf")
@@ -37,6 +37,7 @@ def test_parse_mount_multiple_colons_uses_first():
 # _resolve_host priority: CLI flag > env var > built-in default
 # ---------------------------------------------------------------------------
 
+
 def _args(host=None):
     ns = argparse.Namespace()
     ns.host = host
@@ -45,7 +46,10 @@ def _args(host=None):
 
 def test_resolve_host_cli_wins_over_env():
     with patch.dict("os.environ", {"PORTAINER_HOST": "http://from-env:9000/api"}):
-        assert _resolve_host(_args(host="http://from-cli:9000/api")) == "http://from-cli:9000/api"
+        assert (
+            _resolve_host(_args(host="http://from-cli:9000/api"))
+            == "http://from-cli:9000/api"
+        )
 
 
 def test_resolve_host_env_used_when_no_cli():
@@ -57,6 +61,7 @@ def test_resolve_host_default_when_nothing_set():
     with patch.dict("os.environ", {}, clear=True):
         # ensure the variable is absent even if set in the outer environment
         import os
+
         os.environ.pop("PORTAINER_HOST", None)
         assert _resolve_host(_args()) == _DEFAULT_HOST
 
@@ -64,6 +69,7 @@ def test_resolve_host_default_when_nothing_set():
 # ---------------------------------------------------------------------------
 # env file / variable parsing (tested via the deploy logic extracted inline)
 # ---------------------------------------------------------------------------
+
 
 def _parse_env_lines(lines: list[str]) -> dict:
     """Mirror the parsing loop from cli.deploy so we can unit-test it."""
@@ -75,7 +81,7 @@ def _parse_env_lines(lines: list[str]) -> dict:
         idx = stripped.find("=")
         if idx < 0:
             continue
-        variables[stripped[:idx]] = stripped[idx + 1:]
+        variables[stripped[:idx]] = stripped[idx + 1 :]
     return variables
 
 

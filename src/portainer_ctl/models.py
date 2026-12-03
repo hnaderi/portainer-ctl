@@ -1,6 +1,7 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Dict, List, Optional
 
 
 class EndpointCreationType(Enum):
@@ -22,8 +23,8 @@ class EndpointCreationType(Enum):
 class EndpointCreationRequest:
     name: str = ""
     type: EndpointCreationType = EndpointCreationType.LocalDocker
-    url: Optional[str] = None
-    tagIds: List[int] = field(default_factory=list)
+    url: str | None = None
+    tagIds: list[int] = field(default_factory=list)
     groupId: int = 0
 
 
@@ -31,6 +32,6 @@ class EndpointCreationRequest:
 class DeploymentRequest:
     name: str = ""
     compose: str = ""
-    configs: Dict[str, str] = field(default_factory=dict)
-    secrets: Dict[str, str] = field(default_factory=dict)
-    variables: Dict[str, str] = field(default_factory=dict)
+    configs: dict[str, str] = field(default_factory=dict)
+    secrets: dict[str, str] = field(default_factory=dict)
+    variables: dict[str, str] = field(default_factory=dict)

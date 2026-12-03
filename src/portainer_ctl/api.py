@@ -63,7 +63,7 @@ class StacksAPI:
             }
 
             return self.__client.put(
-                f"/stacks/{str(stack_id)}",
+                f"/stacks/{stack_id!s}",
                 params={"endpointId": self.__endpoint_id},
                 data=data,
             )

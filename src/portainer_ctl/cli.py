@@ -35,7 +35,7 @@ def parse_mount(conf: str):
     try:
         path, name = conf.split(":", 1)
         return (path, name)
-    except Exception:
+    except ValueError:
         raise errors.InvalidCommand("invalid mount argument: " + conf)
 
 
@@ -128,7 +128,7 @@ def deploy(args):
         with open(args.env_file, "r") as f:
             env_lines = env_lines + f.readlines()
 
-    request.variables = dict()
+    request.variables = {}
     for line in env_lines:
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
@@ -138,19 +138,15 @@ def deploy(args):
             continue
         request.variables[stripped[:idx]] = stripped[idx + 1 :]
 
-    request.configs = dict(
-        [
-            (name, read_string(path))
-            for (path, name) in [parse_mount(conf) for conf in args.config]
-        ]
-    )
+    request.configs = {
+        name: read_string(path)
+        for (path, name) in [parse_mount(conf) for conf in args.config]
+    }
 
-    request.secrets = dict(
-        [
-            (name, read_string(path))
-            for (path, name) in [parse_mount(conf) for conf in args.secret]
-        ]
-    )
+    request.secrets = {
+        name: read_string(path)
+        for (path, name) in [parse_mount(conf) for conf in args.secret]
+    }
 
     return api.endpoint(args.endpoint).deploy(request, args.no_error)
 
@@ -499,8 +495,12 @@ def _build_system_cmd(subparsers):
 
     def build_init_cmd():
         def init(args):
-            PASSWORD = args.password or getenv("PORTAINER_PASSWORD") or _DEFAULT_PASSWORD
-            USERNAME = args.username or getenv("PORTAINER_USERNAME") or _DEFAULT_USERNAME
+            PASSWORD = (
+                args.password or getenv("PORTAINER_PASSWORD") or _DEFAULT_PASSWORD
+            )
+            USERNAME = (
+                args.username or getenv("PORTAINER_USERNAME") or _DEFAULT_USERNAME
+            )
             if not (USERNAME and PASSWORD):
                 raise errors.InvalidCommand(
                     "Both username and password are required for admin initiation."

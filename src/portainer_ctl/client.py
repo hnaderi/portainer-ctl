@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 import logging
 
 import requests
@@ -32,9 +30,7 @@ class Client:
         return self.__extract(resp)
 
     def put(self, url: str, data, **kwargs):
-        resp = requests.put(
-            self.host + url, headers=self.token, json=data, **kwargs
-        )
+        resp = requests.put(self.host + url, headers=self.token, json=data, **kwargs)
         return self.__extract(resp)
 
     def delete(self, url: str, **kwargs):
@@ -48,7 +44,6 @@ class Client:
         logger.info("Authorized for " + self.host + " using api token")
         self.token["Accept"] = "application/json"
         self.token["x-api-key"] = api_token
-        return
 
     def login(self, username: str, password: str):
         logger.info("Trying to login to " + self.host + "...")
@@ -57,7 +52,6 @@ class Client:
         token = resp["jwt"]
         self.token["Accept"] = "application/json"
         self.token["Authorization"] = "Bearer " + token
-        return
 
     def logout(self):
         self.token.clear()

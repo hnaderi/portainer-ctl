@@ -1,5 +1,6 @@
+from __future__ import annotations
+
 import json
-from typing import Dict, List, Optional, Union
 
 from rich import box
 from rich.console import Console
@@ -9,9 +10,9 @@ console = Console()
 
 
 def __table(
-    data: Union[Dict, List],
-    columns: List[str] = None,
-    title: Optional[str] = None,
+    data: dict | list,
+    columns: list[str] | None = None,
+    title: str | None = None,
 ):
     """
     Print a table from a JSON response using rich.
@@ -58,9 +59,9 @@ def raw(data):
 
 def print(
     args,
-    data: Union[Dict, List],
-    columns: List[str] = None,
-    title: Optional[str] = None,
+    data: dict | list,
+    columns: list[str] | None = None,
+    title: str | None = None,
 ):
     if args.json:
         __json(data)

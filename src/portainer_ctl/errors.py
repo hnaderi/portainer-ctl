@@ -1,6 +1,3 @@
-#!/usr/bin/env python3
-
-
 class InvalidCommand(Exception):
     def __init__(self, msg):
         self.msg = msg
