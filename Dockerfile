@@ -1,5 +1,5 @@
-ARG BUILDER_IMAGE=ghcr.io/astral-sh/uv:python3.10-alpine
-ARG RUNTIME_IMAGE=python:3.10-alpine
+ARG BUILDER_IMAGE=ghcr.io/astral-sh/uv:python3.14-alpine
+ARG RUNTIME_IMAGE=python:3.14-alpine
 
 FROM $BUILDER_IMAGE AS builder
 

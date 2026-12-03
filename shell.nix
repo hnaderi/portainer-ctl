@@ -4,7 +4,7 @@ in
 pkgs.mkShell {
   name = "Portainer controller";
   buildInputs = with pkgs; [
-    python
+    python3
     uv
     ruff
   ];
